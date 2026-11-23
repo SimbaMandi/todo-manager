@@ -1,10 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export function useLoginState() {
   const { login } = useAuth();
-  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,8 +22,8 @@ export function useLoginState() {
       return;
     }
 
+    // Success: App.tsx notices the logged-in user and shows the dashboard
     setError("");
-    navigate("/dashboard");
   };
 
   return { email, setEmail, password, setPassword, error, handleSubmit };

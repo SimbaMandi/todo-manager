@@ -1,10 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-export function useRegister() {
+export function useRegister(onSuccess: () => void) {
   const { register } = useAuth();
-  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -30,7 +28,7 @@ export function useRegister() {
     }
 
     setError("");
-    navigate("/login");
+    onSuccess();
   };
 
   return {

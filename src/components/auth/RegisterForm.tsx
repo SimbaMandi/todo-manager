@@ -1,9 +1,12 @@
-import { Link } from "react-router-dom";
 import { useRegister } from "../../hooks/useRegister";
 
-export default function RegisterForm() {
+interface RegisterFormProps {
+  onGoToLogin: () => void;
+}
+
+export default function RegisterForm({ onGoToLogin }: RegisterFormProps) {
   const { name, setName, email, setEmail, password, setPassword, error, handleSubmit } =
-    useRegister();
+    useRegister(onGoToLogin);
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4">
@@ -59,9 +62,13 @@ export default function RegisterForm() {
 
       <p className="text-center text-sm text-gray-600">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-indigo-600 hover:underline">
+        <button
+          type="button"
+          onClick={onGoToLogin}
+          className="font-medium text-indigo-600 hover:underline"
+        >
           Login
-        </Link>
+        </button>
       </p>
     </form>
   );

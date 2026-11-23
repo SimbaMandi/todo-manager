@@ -1,7 +1,10 @@
-import { Link } from "react-router-dom";
 import { useLoginState } from "../../hooks/useLoginState";
 
-export default function LoginForm() {
+interface LoginFormProps {
+  onGoToRegister: () => void;
+}
+
+export default function LoginForm({ onGoToRegister }: LoginFormProps) {
   const { email, setEmail, password, setPassword, error, handleSubmit } =
     useLoginState();
 
@@ -46,9 +49,13 @@ export default function LoginForm() {
 
       <p className="text-center text-sm text-gray-600">
         Don't have an account?{" "}
-        <Link to="/register" className="font-medium text-indigo-600 hover:underline">
+        <button
+          type="button"
+          onClick={onGoToRegister}
+          className="font-medium text-indigo-600 hover:underline"
+        >
           Register
-        </Link>
+        </button>
       </p>
     </form>
   );
