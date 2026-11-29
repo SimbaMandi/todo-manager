@@ -6,7 +6,7 @@ import { useTasks } from "../hooks/useTasks";
 import type { Task, TaskInput } from "../types/task";
 
 export default function DashboardPage() {
-  // The hook is called once here, then passed down, so form and list share one copy
+
   const { tasks, addTask, updateTask } = useTasks();
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 

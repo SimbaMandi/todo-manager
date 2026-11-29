@@ -22,7 +22,6 @@ export function useTasks() {
     localStorage.setItem(TASKS_KEY, JSON.stringify(updated));
   };
 
-  // Each user only sees their own tasks
   const tasks = allTasks.filter((t) => t.userId === currentUser?.id);
 
   const addTask = (data: TaskInput) => {

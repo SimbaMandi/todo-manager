@@ -24,7 +24,7 @@ export default function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFo
     onSubmit({ title: title.trim(), description: description.trim(), priority });
     setError("");
 
-    // After adding, clear the form. After editing, the page resets this form for us.
+
     if (!editingTask) {
       setTitle("");
       setDescription("");

@@ -22,7 +22,6 @@ export function useLoginState() {
       return;
     }
 
-    // Success: App.tsx notices the logged-in user and shows the dashboard
     setError("");
   };
 
