@@ -6,7 +6,6 @@ import DashboardPage from "./pages/DashboardPage";
 
 type AuthPage = "login" | "register";
 
-// Decides which screen to show. It must sit inside AuthProvider to use useAuth.
 function AppContent() {
   const { currentUser } = useAuth();
   const [authPage, setAuthPage] = useState<AuthPage>("login");

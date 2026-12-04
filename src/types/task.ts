@@ -8,5 +8,4 @@ export interface Task {
   priority: Priority;
 }
 
-// What the form collects: a task without the id and userId (the app adds those)
 export type TaskInput = Omit<Task, "id" | "userId">;
